@@ -68,7 +68,9 @@ class SitemapController extends Controller {
 
     public function generate()
     {
-        $this->sitemap->setLocales(LaravelLocalization::getSupportedLanguagesKeys());
+        $this->sitemap->setLocales(
+            LaravelLocalization::getSupportedLanguagesKeys()
+        );
 
         $this->sitemap->addNamedRoute('gallery');
 
