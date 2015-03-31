@@ -26,7 +26,18 @@ class SitemapController {
         $home->setLastModification(Carbon::now());
         $home->addTranslation("de", route('home'));
 
-        $this->sitemap->addUrl(route('contact'), 0.7, 'monthly', Carbon::now(), [["hreflang" => 'de', 'href' => route('contact')]]);
+        $this->sitemap->addUrl(
+            route('contact'), 
+            0.7, 
+            'monthly', 
+            Carbon::now(), 
+            [
+                [
+                    "hreflang" => 'de', 
+                    'href' => route('contact')
+                ]
+            ]
+        );
 
         $this->sitemap->addUrl(route('gallery'));
 
