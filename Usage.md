@@ -44,6 +44,10 @@ $sitemapIndex = new SitemapIndex(new Writer);
 
 $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 
+$events = $sitemapIndex->addSitemap('http://acme.me/sitemap-events.xml');
+$events->setLocation('http://acme.me/sitemap-events2.xml');
+$events->setLastModification(Carbon::now());
+
 $sitemapIndex->addSitemap(
     'http://acme.me/sitemap-people.xml', 
     Carbon::now()
