@@ -12,13 +12,16 @@ Bard is the simplest PHP Sitemap package, just add some urls and you are ready t
  
 If you are using Laravel you'll have access to some *extra awesomeness* with convenient helper functions that make creating sitemaps a breeze.
  
-## Installation
- 
-```
-composer require laravelista/bard
-```
- 
 ## List of all poems
 
-- [You and your Sitemap](https://github.com/laravelista/Bard/wiki/You-and-your-Sitemap)
-- [You, your Sitemap and Laravel](https://github.com/laravelista/Bard/wiki/You,-your-Sitemap-and-Laravel)
+- [Install me gently](https://github.com/laravelista/Bard/wiki/Installation)
+- [Let me show you how to use me](https://github.com/laravelista/Bard/wiki/Usage)
+- [Laravel + Bard](https://github.com/laravelista/Bard/wiki/Laravel-and-Bard)
+ 
+
+![Bard](http://news.cdn.leagueoflegends.com/public/images/pages/2015/breveal/img/Promo_Bard_Reveal_Mask.png)
+
+
+## Credits
+
+- The cool image with Bard flying and Bard logo are from [Bard, the Wandering Caretaker](http://na.leagueoflegends.com/en/champion-reveal/bard-wandering-caretaker) revealed website.
