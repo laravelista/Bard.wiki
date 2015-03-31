@@ -36,7 +36,9 @@ class Sitemap extends Bard {
      */
     public function getLocalizedUrlForRouteName($routeName, $locale)
     {
-        return LaravelLocalization::getLocalizedURL($locale, parse_url(route($routeName) . '/', PHP_URL_PATH));
+        return LaravelLocalization::getLocalizedURL(
+            $locale, parse_url(route($routeName) . '/', PHP_URL_PATH)
+        );
     }
 
 }
@@ -72,7 +74,18 @@ class SitemapController extends Controller {
 
         $this->sitemap->addNamedRoutes(['home', 'booking']);
 
-        $this->sitemap->addUrl(route('contact'), 0.7, 'monthly', Carbon::now(), [["hreflang" => 'de', 'href' => route('contact')]]);
+        $this->sitemap->addUrl(
+            route('contact'), 
+            0.7, 
+            'monthly', 
+            Carbon::now(), 
+            [
+                [
+                    "hreflang" => 'de', 
+                    'href' => route('contact')
+                ]
+            ]
+        );
 
         $location = $this->sitemap->addUrl(route('location'));
         $location->setPriority(0.8);
