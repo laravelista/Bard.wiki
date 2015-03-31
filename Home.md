@@ -1,3 +1,5 @@
+![Bard](http://news.cdn.leagueoflegends.com/public/images/pages/2015/breveal/img/Promo_Bard_Reveal_BardFloating.png)
+
 # Bard
 
 Tired of unstable and bloated PHP sitemap packages?
@@ -9,8 +11,6 @@ Bard is the simplest PHP Sitemap package, just add some urls and you are ready t
 **But wait, there is more.** 
  
 If you are using Laravel you'll have access to some *extra awesomeness* with convenient helper functions that make creating sitemaps a breeze.
-
-![Bard](http://news.cdn.leagueoflegends.com/public/images/pages/2015/breveal/img/Promo_Bard_Reveal_BardFloating.png)
  
 ## List of all poems
 
