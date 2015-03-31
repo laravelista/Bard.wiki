@@ -33,3 +33,21 @@ $sitemap->addUrl('http://acme.me/gallery');
 return $sitemap->render();
 ```
 
+## Creating a Sitemap Index
+
+```php
+use Laravelista\Bard\SitemapIndex;
+use Sabre\Xml\Writer;
+use Carbon\Carbon;
+
+$sitemapIndex = new SitemapIndex(new Writer);
+
+$sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
+
+$sitemapIndex->addSitemap('http://acme.me/sitemap-people.xml', Carbon::now());
+
+$sitemapIndex->addSitemap('http://acme.me/sitemap-comments.xml', new DateTime('2015-04-01'));
+
+
+return $sitemapIndex->render();
+```
