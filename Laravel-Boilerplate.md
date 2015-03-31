@@ -1,4 +1,4 @@
-In order to save you some time while dealing with sitemaps in Laravel Bard comes with special abstract class for Laravel that has **out of the box methods** for *adding named routes to your sitemap*. Also it comes with methods for *adding translations for given named routes*.
+In order to save you some time while dealing with sitemaps in Laravel, Bard comes with special abstract class for Laravel that has **out of the box methods** for *adding named routes to your sitemap*. Also it comes with methods for *adding translations for given named routes*.
 
 
 All you have to do is extend `Laravelista\Bard\Laravel\Sitemap` and implement required methods like so:
