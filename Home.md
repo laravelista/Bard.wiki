@@ -20,4 +20,4 @@ composer require laravelista/bard
  
 ## List of all poems
 
-- [You and your sitemap](general-usage)
+- [You and your Sitemap](general-usage)
