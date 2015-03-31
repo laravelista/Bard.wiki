@@ -1,7 +1,7 @@
 ## Dependency injection in Laravel
 
 ```
-use Laravelista\Bard\Sitemap;
+use Laravelista\Bard\UrlSet as Sitemap;
 
 class SitemapController {
 
@@ -10,6 +10,21 @@ class SitemapController {
     public function __construct(Sitemap $sitemap) 
     {
         $this->sitemap = $sitemap;
+    }
+
+    public function generate()
+    {
+        $home = $this->sitemap->addUrl(route('home'));
+        $home->setPriority(0.8);
+        $home->setChangeFrequency('hourly');
+        $home->setLastModification(Carbon::now());
+        $home->addTranslation("de", route('home'));
+
+        $this->sitemap->addUrl(route('contact'), 0.7, 'monthly', Carbon::now(), [["hreflang" => 'de', 'href' => route('contact')]]);
+
+        $this->sitemap->addUrl(route('gallery'));
+
+        return $this->sitemap->render();
     }
 
 }
