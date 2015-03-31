@@ -2,7 +2,7 @@
 
 ## Creating a Sitemap
 
-```
+```php
 use Laravelista\Bard\UrlSet as Sitemap;
 use Sabre\Xml\Writer;
 use Carbon\Carbon;
