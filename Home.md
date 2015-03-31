@@ -21,4 +21,4 @@ composer require laravelista/bard
 ## List of all poems
 
 - [You and your Sitemap](https://github.com/laravelista/Bard/wiki/You-and-your-Sitemap)
-- [You, your Sitemap and Laravel)(https://github.com/laravelista/Bard/wiki/You-and-your-Sitemap-with-Laravel)
+- [You, your Sitemap and Laravel](https://github.com/laravelista/Bard/wiki/You-and-your-Sitemap-with-Laravel)
