@@ -74,11 +74,11 @@ class SitemapController extends Controller {
 
         $this->sitemap->addUrl(route('contact'), 0.7, 'monthly', Carbon::now(), [["hreflang" => 'de', 'href' => route('contact')]]);
 
-        $home = $this->sitemap->addUrl(route('location'));
-        $home->setPriority(0.8);
-        $home->setChangeFrequency('hourly');
-        $home->setLastModification(Carbon::now());
-        $home->addTranslation("de", route('location'));
+        $location = $this->sitemap->addUrl(route('location'));
+        $location->setPriority(0.8);
+        $location->setChangeFrequency('hourly');
+        $location->setLastModification(Carbon::now());
+        $location->addTranslation("de", route('location'));
 
         return $this->sitemap->render();
     }
