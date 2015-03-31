@@ -1,6 +1,6 @@
 ## Dependency injection in Laravel
 
-```
+```php
 <?php namespace App\Http\Controllers;
 
 use Carbon\Carbon;
@@ -38,6 +38,6 @@ class SitemapController {
 
 ## Resolve out of Service Container IoC in Laravel
 
-```
+```php
 $sitemap = App::make('Laravelista\Bard\Sitemap')
 ```
