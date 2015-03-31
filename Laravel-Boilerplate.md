@@ -3,7 +3,7 @@ In order to save you some time while dealing with sitemaps in Laravel Bard comes
 
 All you have to do is extend `Laravelista\Bard\Laravel\Sitemap` and implement required methods like so:
 
-```
+```php
 <?php namespace App\Services;
 
 use Laravelista\Bard\Laravel\Sitemap as Bard;
@@ -44,7 +44,7 @@ class Sitemap extends Bard {
 
 And then in your controller you would have something like: 
 
-```
+```php
 <?php namespace App\Http\Controllers;
 
 use App\Http\Requests;
