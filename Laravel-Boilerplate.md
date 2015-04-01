@@ -104,3 +104,5 @@ class SitemapController extends Controller {
 ```
 
 This example shows you how to use [LaravelLocalization](https://github.com/mcamara/laravel-localization) package to get localized route url's and add translations to your named routes. Also in the `generate` method on the `SitemapController` you can see all possible methods of adding Urls to the sitemap.
+
+**Important** If you have any other logic you want to implement like `addApartments` or `addRealestates` you can add those methods to the above `Sitemap` class and call them in your controller.
