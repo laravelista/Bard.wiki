@@ -27,8 +27,6 @@ If you are using Laravel you'll have access to some *extra awesomeness* with con
  
 ## List of all poems
 
-> The poems are still not finished...
-
 - [Install me gently](https://github.com/laravelista/Bard/wiki/Installation)
 - [Let me show you how to use me](https://github.com/laravelista/Bard/wiki/Usage)
 - [Laravel + Bard](https://github.com/laravelista/Bard/wiki/Laravel-and-Bard)
