@@ -71,15 +71,15 @@ This class is only used from `UrlSet` class as a returned object from `addUrl` m
 
 #### `setLocation($url)`
 
-This will validate given URL and set it as sitemap location.
+This will validate given URL and set it as Url location.
 
 ```
-$home->setLocation('http://acme.me/sitemap-tags-index.xml');
+$home->setLocation('http://acme.me/dashboard');
 ```
 
 #### `setLastModification(DateTime $lastModification)`
 
-This method sets the last modification date on sitemap.
+This method sets the last modification date on Url.
 
 ```
 $home->setLastModification(Carbon::now());
