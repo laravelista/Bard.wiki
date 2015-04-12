@@ -47,7 +47,7 @@ return $sitemapIndex->render();
 ```
 ## Sitemap
 
-This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemap).*
+This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
 
 ### setLocation($url)
 
