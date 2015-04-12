@@ -43,7 +43,7 @@ $sitemap->addUrl(
 
 ```
 
-This method also return the instance of class `Url`. If you want to know what you can do with that instance see [here](https://github.com/laravelista/Bard/wiki/Learn-the-API#url).
+This method also return the instance of class `Url`. If you want to know what you can do with that instance see [`Url`](https://github.com/laravelista/Bard/wiki/Learn-the-API#url).
 
 ```
 $home = $sitemap->addUrl('http://acme.me');
@@ -67,7 +67,7 @@ return $sitemapIndex->render();
 
 ## Url
 
-This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation-priority--null-changefrequency--null-lastmodification--null-array-translations--).*
+This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [`addUrl`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation-priority--null-changefrequency--null-lastmodification--null-array-translations--).*
 
 ## SitemapIndex
 
@@ -96,7 +96,7 @@ $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml', Carbon::now());
 ```
 
-This method also return the instance of class `Sitemap`. If you want to know what you can do with that instance see [here](https://github.com/laravelista/Bard/wiki/Learn-the-API#sitemap).
+This method also return the instance of class `Sitemap`. If you want to know what you can do with that instance see [`Sitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#sitemap).
 
 **Example:**
 
@@ -122,7 +122,7 @@ return $sitemapIndex->render();
 
 ## Sitemap
 
-This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
+This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [`addSitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
 
 #### `setLocation($url)`
 
