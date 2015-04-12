@@ -85,6 +85,78 @@ This method sets the last modification date on Url.
 $home->setLastModification(Carbon::now());
 ```
 
+#### `setTranslations(array $translations)`
+
+This sets translations for Url. `$translations` is an array of arrays and each of that arrays needs to have `hreflang` and `href`.
+
+```
+$translations = [
+    [
+        "hreflang" => 'de', 
+        'href' => 'http://acme.me/de'
+    ],
+    [
+        "hreflang" => 'hr', 
+        'href' => 'http://acme.me/hr'
+    ]
+]
+
+$home->setTranslations($translations);
+```
+
+#### `addTranslation($hreflang, $href | array $translation)`
+
+This adds a single translation to `Url`. 
+
+**There are two ways of using this method.**
+
+1. Pass arguments: `hreflang` and `href`
+
+```
+$home->addTranslation('hr', 'http://acme.me/hr');
+```
+
+2. Pass an array containing: `hreflang` and `href` keys
+
+```
+$translation = [
+    "hreflang" => 'hr', 
+    'href' => 'http://acme.me/hr'
+]
+
+$home->addTranslation($translation);
+```
+
+*`href` must be valid URL.*
+
+#### `setPriority($priority)`
+
+This sets priority for `Url`. 
+
+- **`$priority`** must be a number between `>=0 && <= 1`
+
+```
+$home->setPriority(0.8)
+```
+
+#### `setChangeFrequency($changeFrequency)`
+
+This sets the change frequency for `Url`.
+
+- **`$changeFrequency`** can be: `"always", "hourly", "daily", "weekly",
+        "monthly", "yearly", "never"`.
+
+```
+$home->setChangeFrequency('hourly');
+```
+
+#### `getValidChangeFrequencyValues()`
+
+This returns an array of valid change frequencies for `Url`.
+
+**Important**: This is only used for testing with PHPSpec.
+
+
 ## SitemapIndex
 
 This is the class that you would want to use if you were creating a sitemap index.
