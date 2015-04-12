@@ -56,3 +56,13 @@ This will validate given URL and set it as sitemap location.
 ```
 $tags->setLocation('http://acme.me/sitemap-tags-index.xml');
 ```
+
+### setLastModification(DateTime $lastModification)
+
+This method sets the last modification date on sitemap.
+
+```
+use Carbon\Carbon;
+
+$tags->setLastModification(Carbon::now());
+```
