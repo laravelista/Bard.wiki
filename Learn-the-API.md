@@ -11,7 +11,7 @@ use Sabre\Xml\Writer;
 $sitemapIndex = new SitemapIndex(new Writer);
 ```
 
-### addSitemap($location, $lastModification = null)
+#### `addSitemap($location, $lastModification = null)`
 
 This will add a sitemap to sitemap index. 
 
@@ -30,7 +30,7 @@ This method also return the instance of class `Sitemap`. If you want to know wha
 $tags= $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 ```
 
-### generate()
+#### `generate()`
 
 You will probably not use this method, but if you insist you will get the sitemap index XML output in string type.
 
@@ -38,7 +38,7 @@ You will probably not use this method, but if you insist you will get the sitema
 return $sitemapIndex->generate();
 ```
 
-### render()
+#### `render()`
 
 Now this is a method that you will want to use. It returns XML response.
 
@@ -49,7 +49,7 @@ return $sitemapIndex->render();
 
 This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
 
-### setLocation($url)
+#### `setLocation($url)`
 
 This will validate given URL and set it as sitemap location.
 
@@ -57,7 +57,7 @@ This will validate given URL and set it as sitemap location.
 $tags->setLocation('http://acme.me/sitemap-tags-index.xml');
 ```
 
-### setLastModification(DateTime $lastModification)
+#### `setLastModification(DateTime $lastModification)`
 
 This method sets the last modification date on sitemap.
 
