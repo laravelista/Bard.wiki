@@ -114,8 +114,6 @@ $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml', Carbon::now());
 
 This method also return the instance of class `Sitemap`. If you want to know what you can do with that instance see [`Sitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#sitemap).
 
-**Example:**
-
 ```
 $tags= $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 ```
