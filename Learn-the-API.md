@@ -21,7 +21,7 @@ This method adds a Url to the sitemap (UrlSet).
 - **`$changeFrequency`** is optional and can be: `"always", "hourly", "daily", "weekly",
         "monthly", "yearly", "never"`.
 - **`$lastModification`** is optional and you can use [Carbon](http://carbon.nesbot.com/) to set the date.
-- **`$translations`** is optional and must be a array with keys: `hreflang` and `href`. `href` must be a valid URL.
+- **`$translations`** is optional and must be an array of arrays with keys: `hreflang` and `href`. `href` must be a valid URL.
 
 ```
 $sitemap->addUrl('http://acme.me');
@@ -71,6 +71,8 @@ This class is only used from `UrlSet` class as a returned object from `addUrl` m
 
 #### `setLocation($url)`
 
+- **`$url`** must be a valid URL.
+
 This will validate given URL and set it as Url location.
 
 ```
@@ -78,6 +80,8 @@ $home->setLocation('http://acme.me/dashboard');
 ```
 
 #### `setLastModification(DateTime $lastModification)`
+
+- **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
 
 This method sets the last modification date on Url.
 
@@ -87,7 +91,9 @@ $home->setLastModification(Carbon::now());
 
 #### `setTranslations(array $translations)`
 
-This sets translations for Url. `$translations` is an array of arrays and each of that arrays needs to have `hreflang` and `href`.
+This sets translations for Url.
+
+- **`$translations`** must be a array of arrays with keys: `hreflang` and `href`. `href` must be a valid URL.
 
 ```
 $translations = [
