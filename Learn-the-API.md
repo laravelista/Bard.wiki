@@ -220,6 +220,8 @@ This class is only used from `SitemapIndex` class as a returned object from `add
 
 This will validate given URL and set it as sitemap location.
 
+- **`$location`** must be a valid URL.
+
 ```
 $tags->setLocation('http://acme.me/sitemap-tags-index.xml');
 ```
@@ -227,6 +229,8 @@ $tags->setLocation('http://acme.me/sitemap-tags-index.xml');
 #### `setLastModification(DateTime $lastModification)`
 
 This method sets the last modification date on sitemap.
+
+- **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
 
 ```
 $tags->setLastModification(Carbon::now());
