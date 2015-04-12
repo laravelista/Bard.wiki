@@ -71,9 +71,9 @@ This class is only used from `UrlSet` class as a returned object from `addUrl` m
 
 #### `setLocation($url)`
 
-- **`$url`** must be a valid URL.
-
 This will validate given URL and set it as Url location.
+
+- **`$url`** must be a valid URL.
 
 ```
 $home->setLocation('http://acme.me/dashboard');
@@ -81,9 +81,9 @@ $home->setLocation('http://acme.me/dashboard');
 
 #### `setLastModification(DateTime $lastModification)`
 
-- **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
-
 This method sets the last modification date on Url.
+
+- **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
 
 ```
 $home->setLastModification(Carbon::now());
@@ -114,15 +114,15 @@ $home->setTranslations($translations);
 
 This adds a single translation to `Url`. 
 
-**There are two ways of using this method.**
+**There are two ways of using this method:**
 
-1. Pass arguments: `hreflang` and `href`
+- Pass arguments: `hreflang` and `href`
 
 ```
 $home->addTranslation('hr', 'http://acme.me/hr');
 ```
 
-2. Pass an array containing: `hreflang` and `href` keys
+- Pass an array containing: `hreflang` and `href` keys
 
 ```
 $translation = [
