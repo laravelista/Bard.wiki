@@ -54,7 +54,7 @@ $home = $sitemap->addUrl('http://acme.me');
 You will probably not use this method, but if you insist you will get the sitemap XML output in string type.
 
 ```
-return $sitemapIndex->generate();
+return $sitemap->generate();
 ```
 
 #### `render()`
@@ -62,12 +62,28 @@ return $sitemapIndex->generate();
 Now this is a method that you will want to use. It returns output from `generate()` method as XML response.
 
 ```
-return $sitemapIndex->render();
+return $sitemap->render();
 ```
 
 ## Url
 
 This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [`addUrl`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation-priority--null-changefrequency--null-lastmodification--null-array-translations--).*
+
+#### `setLocation($url)`
+
+This will validate given URL and set it as sitemap location.
+
+```
+$home->setLocation('http://acme.me/sitemap-tags-index.xml');
+```
+
+#### `setLastModification(DateTime $lastModification)`
+
+This method sets the last modification date on sitemap.
+
+```
+$home->setLastModification(Carbon::now());
+```
 
 ## SitemapIndex
 
