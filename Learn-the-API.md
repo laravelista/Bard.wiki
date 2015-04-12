@@ -7,7 +7,7 @@ This is the class that you would want to use if you were creating a sitemap.
 ```
 use Laravelista\Bard\UrlSet as Sitemap;
 use Sabre\Xml\Writer;
-use Carbon\Carbon; //Optional
+use Carbon\Carbon; // Optional
 
 $sitemap = new Sitemap(new Writer)
 ```
