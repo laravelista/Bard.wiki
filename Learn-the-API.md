@@ -51,7 +51,7 @@ $home = $sitemap->addUrl('http://acme.me');
 
 #### `generate()`
 
-You will probably not use this method, but if you insist you will get the sitemap index XML output in string type.
+You will probably not use this method, but if you insist you will get the sitemap XML output in string type.
 
 ```
 return $sitemapIndex->generate();
@@ -59,7 +59,7 @@ return $sitemapIndex->generate();
 
 #### `render()`
 
-Now this is a method that you will want to use. It returns XML response.
+Now this is a method that you will want to use. It returns output from `generate()` method as XML response.
 
 ```
 return $sitemapIndex->render();
@@ -114,7 +114,7 @@ return $sitemapIndex->generate();
 
 #### `render()`
 
-Now this is a method that you will want to use. It returns XML response.
+Now this is a method that you will want to use. It returns output from `generate()` method as XML response.
 
 ```
 return $sitemapIndex->render();
