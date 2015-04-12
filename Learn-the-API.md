@@ -1,6 +1,6 @@
 I'd like to show you how to use the API for each class: `Sitemap`, `Sitemap Index`, `Url` and `UrlSet`.
 
-# SitemapIndex
+## SitemapIndex
 
 This is the class that you would want to use if you were creating a sitemap index.
 
@@ -11,7 +11,7 @@ use Sabre\Xml\Writer;
 $sitemapIndex = new SitemapIndex(new Writer);
 ```
 
-## addSitemap($location, $lastModification = null)
+### addSitemap($location, $lastModification = null)
 
 This will add a sitemap to sitemap index. 
 
@@ -30,7 +30,7 @@ This method also return the instance of class `Sitemap`. If you want to know wha
 $tags= $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 ```
 
-## generate()
+### generate()
 
 You will probably not use this method, but if you insist you will get the sitemap index XML output in string type.
 
@@ -38,18 +38,18 @@ You will probably not use this method, but if you insist you will get the sitema
 return $sitemapIndex->generate();
 ```
 
-## render()
+### render()
 
 Now this is a method that you will want to use. It returns XML response.
 
 ```
 return $sitemapIndex->render();
 ```
-# Sitemap
+## Sitemap
 
 This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See above.*
 
-## setLocation($url)
+### setLocation($url)
 
 This will validate given URL and set it as sitemap location.
 
