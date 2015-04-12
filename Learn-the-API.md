@@ -67,7 +67,7 @@ return $sitemapIndex->render();
 
 ## Url
 
-This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
+This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [above](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation-priority--null-changefrequency--null-lastmodification--null-array-translations--).*
 
 ## SitemapIndex
 
