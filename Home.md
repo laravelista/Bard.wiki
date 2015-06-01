@@ -32,6 +32,10 @@ If you are using Laravel you'll have access to some *extra awesomeness* with con
 - [Learn the API](https://github.com/laravelista/Bard/wiki/Learn-the-API)
 - [Laravel + Bard](https://github.com/laravelista/Bard/wiki/Laravel-and-Bard)
 - [Laravel Boilerplate](https://github.com/laravelista/Bard/wiki/Laravel-Boilerplate)
+
+**Extra:**
+
+- Post: [Create a sitemap with Laravel and Bard](http://laravelista.com/create-a-sitemap-with-laravel-and-bard/)
  
 
 ![Bard](http://news.cdn.leagueoflegends.com/public/images/pages/2015/breveal/img/Promo_Bard_Reveal_Mask.png)
