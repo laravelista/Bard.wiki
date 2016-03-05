@@ -22,7 +22,7 @@ $home = $sitemap->addUrl('http://acme.me');
 $home->setPriority(0.8);
 $home->setChangeFrequency('hourly');
 $home->setLastModification(Carbon::now());
-$home->addTranslation("de", 'http://acme.me/de/contact');*/
+$home->addTranslation("de", 'http://acme.me/de/contact');
 
 $sitemap->addUrl(
     'http://acme.me/contact', 
