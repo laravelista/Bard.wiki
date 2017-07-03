@@ -30,7 +30,7 @@ composer require laravelista/bard
 - [Learn the API](https://github.com/laravelista/Bard/wiki/Learn-the-API)
 - [Laravel + Bard](https://github.com/laravelista/Bard/wiki/Laravel-and-Bard)
 
-**Extra:**
+**Tutorials:*
 
 - [Sitemap for better SEO](https://laravelista.com/lessons/sitemap-for-better-seo) 
 - [Create a sitemap with Laravel and Bard](https://laravelista.com/posts/create-a-sitemap-with-laravel-and-bard)
