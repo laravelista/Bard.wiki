@@ -32,7 +32,7 @@ composer require laravelista/bard
 
 **Extra:**
 
-- Post: [Create a sitemap with Laravel and Bard](http://laravelista.com/create-a-sitemap-with-laravel-and-bard/)
- 
+- [Sitemap for better SEO](https://laravelista.com/lessons/sitemap-for-better-seo) 
+- [Create a sitemap with Laravel and Bard](https://laravelista.com/posts/create-a-sitemap-with-laravel-and-bard)
 
 ![Bard](http://news.cdn.leagueoflegends.com/public/images/pages/2015/breveal/img/Promo_Bard_Reveal_Mask.png)
