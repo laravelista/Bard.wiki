@@ -7,7 +7,17 @@ Tired of unstable and bloated PHP sitemap packages?
 **Look no more!** 
 
 Bard is the simplest PHP Sitemap package, just add some urls and you are ready to go. Did I mention that *it supports multilingual locations aka hreflangs*. 
- 
+
+## Syntax
+
+```
+$sitemap->addUrl('http://domain.com/contact')
+    ->setPriority(0.8)
+    ->setChangeFrequency('hourly')
+    ->setLastModification(Carbon::now())
+    ->addTranslation('hr', 'http://domain.com/hr/contact');
+```
+
 ## List of all poems
 
 Run this from your project root in command line:
@@ -16,7 +26,7 @@ Run this from your project root in command line:
 composer require laravelista/bard
 ```
 
-- [Let me show you how to use me](https://github.com/laravelista/Bard/wiki/Usage)
+- [Usage](https://github.com/laravelista/Bard/wiki/Usage)
 - [Learn the API](https://github.com/laravelista/Bard/wiki/Learn-the-API)
 - [Laravel + Bard](https://github.com/laravelista/Bard/wiki/Laravel-and-Bard)
 
