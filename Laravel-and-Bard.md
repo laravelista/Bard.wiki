@@ -9,9 +9,7 @@ Below you can see an example on how to use DI and create a sitemap by adding URL
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Laravelista\Bard\UrlSet as Sitemap;
-use Carbon\Carbon;
 use LaravelLocalization;
 
 class SitemapController extends Controller {
