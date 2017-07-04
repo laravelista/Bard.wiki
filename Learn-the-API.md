@@ -5,49 +5,23 @@ I'd like to show you how to use the API for each class: `UrlSet`, `Url`, `Sitema
 This is the class that you would want to use if you were creating a sitemap.
 
 ```php
-use Laravelista\Bard\UrlSet as Sitemap;
+use Laravelista\Bard\UrlSet;
 use Sabre\Xml\Writer;
-use Carbon\Carbon; // Optional
 
-$sitemap = new Sitemap(new Writer)
+$sitemap = new UrlSet(new Writer)
 ```
 
-#### `addUrl($location, $priority = null, $changeFrequency = null, $lastModification = null, array $translations = [])`
+#### `addUrl($location)`
 
 This method adds a Url to the sitemap (UrlSet).
 
 - **`$location`** is required and it must be a valid URL.
-- **`$priority`** is optional and can be a number `>=0 && <= 1`.
-- **`$changeFrequency`** is optional and can be: `"always", "hourly", "daily", "weekly",
-        "monthly", "yearly", "never"`.
-- **`$lastModification`** is optional and you can use [Carbon](http://carbon.nesbot.com/) to set the date.
-- **`$translations`** is optional and must be an array of arrays with keys: `hreflang` and `href`. `href` must be a valid URL.
 
 ```php
 $sitemap->addUrl('http://acme.me');
-
-// or
-
-$sitemap->addUrl(
-    'http://acme.me', 
-    0.5, 
-    null, 
-    new DateTime('2015-04-01'), 
-    [
-        [
-            "hreflang" => 'hr', 
-            'href' => 'http://acme.me/hr'
-        ]
-    ]
-);
-
 ```
 
 This method also return the instance of class `Url`. If you want to know what you can do with that instance see [`Url`](https://github.com/laravelista/Bard/wiki/Learn-the-API#url).
-
-```php
-$home = $sitemap->addUrl('http://acme.me');
-```
 
 #### `generate()`
 
@@ -67,82 +41,56 @@ return $sitemap->render();
 
 ## Url
 
-This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [`addUrl`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation-priority--null-changefrequency--null-lastmodification--null-array-translations--).*
+This class is only used from `UrlSet` class as a returned object from `addUrl` method. *See [`addUrl`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addurllocation).*
 
 #### `setLocation($url)`
 
 This will validate given URL and set it as Url location.
 
+> You will probably never use this because the location is set
+when calling the `addUrl` method.
+
 - **`$url`** must be a valid URL.
 
 ```php
-$home->setLocation('http://acme.me/dashboard');
+$sitemap->addUrl('http://acme.me')
+    ->setLocation('http://acme.me/different-path');
 ```
 
 #### `setLastModification(DateTime $lastModification)`
 
 This method sets the last modification date on Url.
 
-- **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
+- **`$lastModification`** must be `DateTime`. You can use
+[Carbon](http://carbon.nesbot.com/) to set the date.
 
 ```php
-$home->setLastModification(Carbon::now());
+
+$sitemap->addUrl('http://acme.me')
+    ->setLastModification(\Carbon\Carbon::now());
 ```
 
-#### `setTranslations(array $translations)`
+#### `addTranslation($locale, $url)`
 
-This sets translations for Url.
+This adds a translation.
 
-- **`$translations`** must be a array of arrays with keys: `hreflang` and `href`. `href` must be a valid URL.
+- **`locale`** can be any string.
+- **`$url`** must be a valid URL.
 
 ```php
-$translations = [
-    [
-        "hreflang" => 'de', 
-        'href' => 'http://acme.me/de'
-    ],
-    [
-        "hreflang" => 'hr', 
-        'href' => 'http://acme.me/hr'
-    ]
-]
-
-$home->setTranslations($translations);
+$sitemap->addUrl('http://acme.me')
+    ->addTranslation('hr', 'http://acme.me/hr');
 ```
-
-#### `addTranslation($hreflang, $href | array $translation)`
-
-This adds a single translation to `Url`. 
-
-**There are two ways of using this method:**
-
-- Pass arguments: `hreflang` and `href`
-
-```php
-$home->addTranslation('hr', 'http://acme.me/hr');
-```
-
-- Pass an array containing: `hreflang` and `href` keys
-
-```php
-$translation = [
-    "hreflang" => 'hr', 
-    'href' => 'http://acme.me/hr'
-]
-
-$home->addTranslation($translation);
-```
-
-*`href` must be valid URL.*
 
 #### `setPriority($priority)`
 
-This sets priority for `Url`. 
+This sets priority for `Url`.
 
-- **`$priority`** must be a number between `>=0 && <= 1`
+- **`$priority`** must be a number between `>=0.0 && <= 1.0`
 
 ```php
-$home->setPriority(0.8)
+$sitemap->addUrl('http://acme.me')
+    ->setPriority(0.8)
 ```
 
 #### `setChangeFrequency($changeFrequency)`
@@ -153,15 +101,9 @@ This sets the change frequency for `Url`.
         "monthly", "yearly", "never"`.
 
 ```php
-$home->setChangeFrequency('hourly');
+$sitemap->addUrl('http://acme.me')
+    ->setChangeFrequency('hourly');
 ```
-
-#### `getValidChangeFrequencyValues()`
-
-This returns an array of valid change frequencies for `Url`.
-
-**Important**: This is only used for testing with PHPSpec.
-
 
 ## SitemapIndex
 
@@ -170,31 +112,21 @@ This is the class that you would want to use if you were creating a sitemap inde
 ```php
 use Laravelista\Bard\SitemapIndex;
 use Sabre\Xml\Writer;
-use Carbon\Carbon; // Optional
 
 $sitemapIndex = new SitemapIndex(new Writer);
 ```
 
-#### `addSitemap($location, $lastModification = null)`
+#### `addSitemap($location)`
 
-This will add a sitemap to sitemap index. 
+This will add a sitemap to sitemap index.
 
 - **`$location`** is required and it must be a valid URL.
-- **`$lastModification`** is optional and you can use [Carbon](http://carbon.nesbot.com/) to set the date.
 
 ```php
 $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
-
-// or
-
-$sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml', Carbon::now());
 ```
 
 This method also return the instance of class `Sitemap`. If you want to know what you can do with that instance see [`Sitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#sitemap).
-
-```php
-$tags= $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
-```
 
 #### `generate()`
 
@@ -214,16 +146,20 @@ return $sitemapIndex->render();
 
 ## Sitemap
 
-This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [`addSitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation-lastmodification--null).*
+This class is only used from `SitemapIndex` class as a returned object from `addSitemap` method. *See [`addSitemap`](https://github.com/laravelista/Bard/wiki/Learn-the-API#addsitemaplocation).*
 
 #### `setLocation($url)`
 
 This will validate given URL and set it as sitemap location.
 
+> You will probably never use this because the location is set
+when calling the `addSitemap` method.
+
 - **`$location`** must be a valid URL.
 
 ```php
-$tags->setLocation('http://acme.me/sitemap-tags-index.xml');
+$sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml')
+    ->setLocation('http://acme.me/sitemap-tags-index.xml');
 ```
 
 #### `setLastModification(DateTime $lastModification)`
@@ -233,5 +169,6 @@ This method sets the last modification date on sitemap.
 - **`$lastModification`** must be `DateTime`. You can use [Carbon](http://carbon.nesbot.com/) to set the date.
 
 ```php
-$tags->setLastModification(Carbon::now());
+$sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml')
+    ->setLastModification(\Carbon\Carbon::now());
 ```
