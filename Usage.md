@@ -19,7 +19,6 @@ $sitemap = new UrlSet(new Writer);
 $sitemap->addUrl('http://domain.com')
     ->setPriority(1.0)
     ->setChangeFrequency('always')
-    ->setLastModification(Carbon::now())
     ->addTranslation('hr', 'http://domain.com/hr');
 
 $sitemap->addUrl('http://domain.com/contact')
