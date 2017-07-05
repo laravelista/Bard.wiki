@@ -27,7 +27,7 @@ $sitemap->addUrl('http://domain.com/contact')
     ->setLastModification(Carbon::now())
     ->addTranslation('hr', 'http://domain.com/hr/contact');
 
-return $sitemap->render();
+$sitemap->render()->send();
 ```
 
 ## Creating a Sitemap Index
@@ -46,5 +46,5 @@ $sitemapIndex->addSitemap('http://acme.me/sitemap-tags.xml');
 $sitemapIndex->addSitemap('http://acme.me/sitemap-events.xml')
     ->setLastModification(Carbon::now());
 
-return $sitemapIndex->render();
+$sitemapIndex->render()->send();
 ```
